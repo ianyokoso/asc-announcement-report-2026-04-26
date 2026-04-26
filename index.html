@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ASC 공지사항 채널 분석 보고서</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --brand: #2563eb;
+      --brand-soft: #dbeafe;
+      --green: #059669;
+      --amber: #d97706;
+      --red: #dc2626;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+      color: var(--text);
+      background: linear-gradient(180deg, #eff6ff 0%, var(--bg) 180px);
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 32px 20px 48px; }
+    .hero {
+      background: linear-gradient(135deg, #1d4ed8, #2563eb 55%, #3b82f6);
+      color: white; padding: 28px; border-radius: 24px; box-shadow: var(--shadow); margin-bottom: 20px;
+    }
+    .hero h1 { margin: 0 0 10px; font-size: 32px; line-height: 1.2; }
+    .hero p { margin: 6px 0; color: rgba(255,255,255,.9); }
+    .meta, .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+    .pill {
+      display: inline-flex; align-items: center; padding: 8px 12px; border-radius: 999px;
+      background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.18); font-size: 14px;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 12px;
+      background: #fff; color: #1d4ed8; text-decoration: none; font-weight: 700; border: 1px solid rgba(255,255,255,.4);
+    }
+    .btn.secondary { background: rgba(255,255,255,.14); color: #fff; }
+    .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 20px; box-shadow: var(--shadow); }
+    .kpi { grid-column: span 3; }
+    .main { grid-column: span 8; }
+    .side { grid-column: span 4; }
+    .full { grid-column: 1 / -1; }
+    h2 { margin: 0 0 14px; font-size: 20px; }
+    h3 { margin: 0 0 10px; font-size: 16px; }
+    .kpi .label { color: var(--muted); font-size: 13px; margin-bottom: 8px; }
+    .kpi .value { font-size: 32px; font-weight: 800; letter-spacing: -0.03em; }
+    .kpi .sub { margin-top: 8px; color: var(--muted); font-size: 13px; }
+    .lead { font-size: 18px; line-height: 1.65; margin: 0; }
+    .accent { color: var(--brand); font-weight: 700; }
+    .bars { display: grid; gap: 12px; }
+    .bar-row { display: grid; grid-template-columns: 180px 1fr 56px; gap: 12px; align-items: center; font-size: 14px; }
+    .track { width: 100%; height: 12px; background: #e5eefc; border-radius: 999px; overflow: hidden; }
+    .fill { height: 100%; background: linear-gradient(90deg, #3b82f6, #1d4ed8); border-radius: 999px; }
+    .section-list, .callouts { margin: 0; padding-left: 18px; line-height: 1.7; }
+    .callouts li { margin-bottom: 8px; }
+    .timeline { display: grid; gap: 12px; }
+    .timeline-item {
+      border-left: 4px solid var(--brand); padding: 10px 0 10px 14px;
+      background: linear-gradient(90deg, var(--brand-soft), transparent 70%); border-radius: 10px;
+    }
+    .timeline-item strong { display: block; margin-bottom: 4px; }
+    .badge { display: inline-block; padding: 5px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; margin-right: 6px; }
+    .b-blue { background: #dbeafe; color: #1d4ed8; }
+    .b-green { background: #dcfce7; color: #166534; }
+    .b-amber { background: #fef3c7; color: #92400e; }
+    .b-red { background: #fee2e2; color: #991b1b; }
+    .download-box {
+      display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+      padding: 16px 18px; border: 1px dashed #93c5fd; border-radius: 16px; background: #eff6ff;
+    }
+    .code-link { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; color: var(--muted); word-break: break-all; }
+    .footer { margin-top: 18px; color: var(--muted); font-size: 13px; text-align: right; }
+    @media (max-width: 960px) {
+      .kpi, .main, .side { grid-column: 1 / -1; }
+      .bar-row { grid-template-columns: 1fr; gap: 6px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <h1>ASC 디스코드 공지사항 채널 분석</h1>
+      <p>상급자 보고용 1페이지 요약</p>
+      <p>대상 채널: <strong>공지사항</strong> · Channel ID <strong>1385892363104288819</strong></p>
+      <div class="meta">
+        <span class="pill">분석 기간: 2025-07-09 ~ 2026-04-25</span>
+        <span class="pill">총 메시지: 337건</span>
+        <span class="pill">분석일: 2026-04-26</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="/asc-announcement-report-2026-04-26.md" download>⬇️ .md 파일 다운로드</a>
+        <a class="btn secondary" href="/asc-announcement-report-2026-04-26.md" target="_blank" rel="noopener noreferrer">📄 .md 원문 보기</a>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card full">
+        <div class="download-box">
+          <div>
+            <h2 style="margin-bottom:8px;">다운로드 가능한 Markdown 제공</h2>
+            <div>gist처럼 바로 저장/공유할 수 있게 동일 내용을 <strong>.md 파일</strong>로 준비했습니다.</div>
+            <div class="code-link">http://127.0.0.1:8765/asc-announcement-report-2026-04-26.md</div>
+          </div>
+          <a class="btn" href="/asc-announcement-report-2026-04-26.md" download>Markdown 받기</a>
+        </div>
+      </article>
+
+      <article class="card kpi"><div class="label">총 메시지</div><div class="value">337</div><div class="sub">약 291일 누적</div></article>
+      <article class="card kpi"><div class="label">월평균 메시지</div><div class="value">33.7</div><div class="sub">주평균 8.1건</div></article>
+      <article class="card kpi"><div class="label">누적 반응 수</div><div class="value">5,472</div><div class="sub">멤버 반응도 양호</div></article>
+      <article class="card kpi"><div class="label">@everyone 사용률</div><div class="value">84.0%</div><div class="sub">283 / 337 메시지</div></article>
+
+      <article class="card main">
+        <h2>핵심 결론</h2>
+        <p class="lead">이 채널은 단순 공지 보관함이 아니라 <span class="accent">기수 운영, 정책 안내, 일정 리마인드, 모집, 공간 운영</span>이 집약된 <span class="accent">ASC 핵심 운영 채널</span>입니다. 운영 주체는 <span class="accent">대표 개인 중심 → 운영팀 체계 → 최근 오케이 중심 실무 운영</span>으로 진화했습니다.</p>
+      </article>
+
+      <article class="card side">
+        <h2>채널 역할 요약</h2>
+        <ul class="section-list">
+          <li>기수 운영 및 OT 안내</li>
+          <li>정책/운영 변경 공지</li>
+          <li>신청/폼/마감 리마인드</li>
+          <li>행사/특강/라운지 안내</li>
+          <li>컨트리뷰터/참여 모집</li>
+        </ul>
+      </article>
+
+      <article class="card side">
+        <h2>작성자 비중</h2>
+        <div class="bars">
+          <div class="bar-row"><span>josh</span><div class="track"><div class="fill" style="width:52.2%"></div></div><strong>52.2%</strong></div>
+          <div class="bar-row"><span>벤자민 Benjamin</span><div class="track"><div class="fill" style="width:24.6%"></div></div><strong>24.6%</strong></div>
+          <div class="bar-row"><span>IAN</span><div class="track"><div class="fill" style="width:13.9%"></div></div><strong>13.9%</strong></div>
+          <div class="bar-row"><span>오케이</span><div class="track"><div class="fill" style="width:3%"></div></div><strong>3.0%</strong></div>
+        </div>
+      </article>
+
+      <article class="card side">
+        <h2>메시지 유형</h2>
+        <div class="bars">
+          <div class="bar-row"><span>운영/정책 공지</span><div class="track"><div class="fill" style="width:59.3%"></div></div><strong>59.3%</strong></div>
+          <div class="bar-row"><span>일정/리마인드</span><div class="track"><div class="fill" style="width:19%"></div></div><strong>19.0%</strong></div>
+          <div class="bar-row"><span>신청/폼 안내</span><div class="track"><div class="fill" style="width:8.6%"></div></div><strong>8.6%</strong></div>
+          <div class="bar-row"><span>커뮤니티/기타</span><div class="track"><div class="fill" style="width:9.2%"></div></div><strong>9.2%</strong></div>
+          <div class="bar-row"><span>이벤트/모집</span><div class="track"><div class="fill" style="width:3%"></div></div><strong>3.0%</strong></div>
+        </div>
+        <p style="margin-top:12px;color:var(--muted);font-size:13px;">운영 공지 + 일정 리마인드 비중 합계: <strong>78.3%</strong></p>
+      </article>
+
+      <article class="card full">
+        <h2>운영 구조 변화</h2>
+        <div class="timeline">
+          <div class="timeline-item"><strong>초기 개설기 (2025-07 ~ 2025-09) · 106건</strong>Josh 중심 발신. 커뮤니티 정체성, 모집, 성과 공유, 핵심 방향 안내가 주를 이룸.</div>
+          <div class="timeline-item"><strong>확장/프로그램화 (2025-10 ~ 2025-12) · 94건</strong>행사, 특강, 트랙, 모집 공지가 늘어나며 운영이 프로그램화되기 시작.</div>
+          <div class="timeline-item"><strong>운영 체계화 (2026-01 ~ 2026-03) · 104건</strong>벤자민, IAN 등 운영진 역할이 분화되며 채널이 실무 운영 채널로 확장.</div>
+          <div class="timeline-item"><strong>8기 전환기 (2026-04) · 33건</strong>오케이 중심 운영 공지가 증가. 신규 멤버 온보딩, OT, 트랙 시작, 라운지, 컨트리뷰터 모집까지 담당.</div>
+        </div>
+      </article>
+
+      <article class="card main">
+        <h2>최근 8기 운영 관점 해석</h2>
+        <ul class="callouts">
+          <li><span class="badge b-blue">관찰</span>4월 메시지 33건 중 오케이 10건으로 최다 발신</li>
+          <li><span class="badge b-green">의미</span>단순 소개성 메시지를 넘어 실제 운영 퍼널 전체를 담당</li>
+          <li><span class="badge b-amber">구조</span>온보딩 → 일정 리마인드 → 참여 유도 → 공간 안내 → 역할 모집 흐름 형성</li>
+          <li><span class="badge b-red">판단</span>최근 공지 채널은 대표 보조 채널이 아니라 커뮤니티 매니저 주도 운영 채널로 재정의 가능</li>
+        </ul>
+      </article>
+
+      <article class="card side">
+        <h2>운영 품질 평가</h2>
+        <ul class="section-list">
+          <li>평균 글자 수 539자</li>
+          <li>링크 444개, 첨부 105개, 임베드 139개</li>
+          <li>공지 목적과 행동 요청이 명확함</li>
+          <li>실행 유도형 공지 구조가 잘 잡혀 있음</li>
+        </ul>
+      </article>
+
+      <article class="card full">
+        <h2>상급자 권고안</h2>
+        <div class="bars" style="gap:10px;">
+          <div><span class="badge b-blue">1</span><strong>공지 중요도 체계화</strong> — 핵심 공지 / 운영 공지 / 리마인드 / 모집으로 분류</div>
+          <div><span class="badge b-green">2</span><strong>멘션 정책 분리</strong> — `@everyone`, `@here`, 무멘션 사용 기준 정리</div>
+          <div><span class="badge b-amber">3</span><strong>월간 핵심 공지 아카이브</strong> — 상급자/운영진 보고 효율 및 중요 공지 가시성 개선</div>
+        </div>
+      </article>
+    </section>
+
+    <div class="footer">ASC Announcement Channel Analysis · Generated 2026-04-26</div>
+  </div>
+</body>
+</html>
